@@ -27,10 +27,10 @@ import os
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Protocol, Tuple
 
-__all__ = ["PrefixPacker", "VerificationGate", "TelemetryLedger", "StateStore",
-           "CostModel", "Result"]
+__all__ = ["PrefixPacker", "PackerProtocol", "VerificationGate", "TelemetryLedger",
+           "StateStore", "CostModel", "Result"]
 
 
 def _sha(text: str) -> str:
@@ -108,6 +108,21 @@ class Result:
     reason: str = ""
 
 
+class PackerProtocol(Protocol):
+    """The structural packer contract: any object exposing an immutable
+    prefix, its content digest, and pack(tail) satisfies it. PrefixPacker and
+    the benchmark's NaivePacker both do — the gate accepts either without
+    requiring inheritance (the type-correct duck typing pyright verifies)."""
+
+    @property
+    def prefix(self) -> str: ...
+
+    @property
+    def digest(self) -> str: ...
+
+    def pack(self, tail: str) -> str: ...
+
+
 class VerificationGate:
     """Propose forward, verify backward. call_fn(prompt) -> (response, usage)
     where usage carries prompt_tokens / completion_tokens / cached_tokens
@@ -117,7 +132,7 @@ class VerificationGate:
 
     def __init__(self, call_fn: Callable[[str], Tuple[Any, Dict[str, int]]],
                  verify_fn: Callable[[Any], bool],
-                 packer: Optional[PrefixPacker] = None,
+                 packer: Optional[PackerProtocol] = None,
                  cost_model: Optional[CostModel] = None,
                  ledger: Optional["TelemetryLedger"] = None,
                  max_retries: int = 2) -> None:

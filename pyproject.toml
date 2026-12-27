@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "verified-prefix-gate"
-version = "0.1.0"
+version = "0.1.1"
 description = "Persistent substrate for AI features: stable prefix packing, deterministic verification gates, cost-per-verified-task telemetry. Zero dependencies; models are swappable."
 readme = "README.md"
 license = { text = "MIT" }

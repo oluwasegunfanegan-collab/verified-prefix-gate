@@ -4,6 +4,6 @@ Zero dependencies. Models are swappable adapters; the substrate persists."""
 from prefixgate.core import (CostModel, PrefixPacker, Result, StateStore,
                              TelemetryLedger, VerificationGate)
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["PrefixPacker", "VerificationGate", "TelemetryLedger", "StateStore",
            "CostModel", "Result", "__version__"]
