@@ -1,0 +1,21 @@
+{
+  "n_orders": 200,
+  "seed": 20261227,
+  "cost_model_label": "SIMULATION ASSUMPTION: $1.00/1M fresh prompt, $0.10/1M cached prompt, $3.00/1M completion \u2014 not a provider billing claim",
+  "naive": {
+    "tasks": 200,
+    "verified": 196,
+    "cache_hit_rate": 0.08,
+    "retry_waste_attempts": 24,
+    "total_cost_usd": 0.131803,
+    "cost_per_verified_task_usd": 0.000672
+  },
+  "stable": {
+    "tasks": 200,
+    "verified": 196,
+    "cache_hit_rate": 0.995,
+    "retry_waste_attempts": 24,
+    "total_cost_usd": 0.032611,
+    "cost_per_verified_task_usd": 0.000166
+  }
+}
